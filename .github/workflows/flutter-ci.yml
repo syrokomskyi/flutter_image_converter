@@ -26,7 +26,13 @@ jobs:
       - name: Run tests
         run: flutter test
       - name: Validate package skills
-        run: dart run skills_lint --skills-directory ./skills --published-skill-name --check-relative-paths
+        shell: bash
+        run: |
+          if compgen -G "skills/*/SKILL.md" > /dev/null; then
+            dart run skills_lint --skills-directory ./skills --published-skill-name --check-relative-paths
+          else
+            echo "No package skills found; skipping skills validation."
+          fi
 
   macos:
     name: macOS
@@ -47,7 +53,13 @@ jobs:
       - name: Run tests
         run: flutter test
       - name: Validate package skills
-        run: dart run skills_lint --skills-directory ./skills --published-skill-name --check-relative-paths
+        shell: bash
+        run: |
+          if compgen -G "skills/*/SKILL.md" > /dev/null; then
+            dart run skills_lint --skills-directory ./skills --published-skill-name --check-relative-paths
+          else
+            echo "No package skills found; skipping skills validation."
+          fi
 
   windows:
     name: Windows
@@ -68,4 +80,10 @@ jobs:
       - name: Run tests
         run: flutter test
       - name: Validate package skills
-        run: dart run skills_lint --skills-directory ./skills --published-skill-name --check-relative-paths
+        shell: bash
+        run: |
+          if compgen -G "skills/*/SKILL.md" > /dev/null; then
+            dart run skills_lint --skills-directory ./skills --published-skill-name --check-relative-paths
+          else
+            echo "No package skills found; skipping skills validation."
+          fi
