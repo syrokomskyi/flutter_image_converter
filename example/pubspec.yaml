@@ -17,7 +17,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_image_converter:
-    path: ../../flutter-image-converter
+    path: ../../flutter_image_converter
 
 dev_dependencies:
   flutter_lints: ^3.0.1

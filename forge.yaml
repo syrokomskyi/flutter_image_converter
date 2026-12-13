@@ -3,7 +3,7 @@ business:
   schema: forge/managed-product@1
   role: managed-product
   mode: session
-  id: flutter-image-converter
+  id: flutter_image_converter
   profile: forge-shell
   businessRoot: C:\projects\dart-flutter
   generatedAt: 2026-12-13T16:37:04.335Z
