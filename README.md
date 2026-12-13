@@ -1,149 +1,169 @@
-# Flutter Image Converter
+[**warpgogol.**](https://warpgogol.com) / open engineering
 
-![SDK version](https://badgen.net/pub/sdk-version/flutter_image_converter?style=for-the-badge)
-![Supported platforms](https://badgen.net/pub/flutter-platform/flutter_image_converter?style=for-the-badge)
-![Supported SDKs](https://badgen.net/pub/dart-platform/flutter_image_converter?style=for-the-badge)
+Convert images between `image.Image`, `ui.Image`, `widget.Image`, `ImageProvider`, and `Uint8List` with extension methods.
+Requires Flutter; it is not a pure Dart package.
 
-![Cover - Flutter Image Converter](https://raw.githubusercontent.com/syrokomskyi/flutter_image_converter/master/images/cover.webp)
+[![Pub version](https://img.shields.io/pub/v/flutter_image_converter.svg)](https://pub.dev/packages/flutter_image_converter)
+[![CI](https://github.com/syrokomskyi/flutter_image_converter/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/syrokomskyi/flutter_image_converter/actions/workflows/flutter-ci.yml)
+[![Pub points](https://img.shields.io/pub/points/flutter_image_converter)](https://pub.dev/packages/flutter_image_converter/score)
 
-[![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Pub Package](https://img.shields.io/pub/v/flutter_image_converter.svg?logo=dart&logoColor=00b9fc&color=blue&style=for-the-badge)](https://pub.dartlang.org/packages/flutter_image_converter)
-[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/flutter_image_converter?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/flutter_image_converter)
-[![Publisher](https://img.shields.io/pub/publisher/flutter_image_converter?style=for-the-badge)](https://pub.dev/publishers/syrokomskyi.com)
+[pub.dev](https://pub.dev/packages/flutter_image_converter) | [API reference](https://pub.dev/documentation/flutter_image_converter/latest/) | [Repository](https://github.com/syrokomskyi/flutter_image_converter) | [License](https://github.com/syrokomskyi/flutter_image_converter/blob/master/LICENSE)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/flutter_image_converter/flutter-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/flutter_image_converter/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/flutter_image_converter?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/flutter_image_converter/pulls)
-[![Issues](https://img.shields.io/github/issues/syrokomskyi/flutter_image_converter?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/flutter_image_converter/issues)
-[![Pub Score](https://img.shields.io/pub/points/flutter_image_converter?logo=dart&logoColor=00b9fc&style=for-the-badge)](https://pub.dev/packages/flutter_image_converter/score)
+## Quick start
 
-[Well-tested](https://github.com/syrokomskyi/flutter_image_converter/tree/master/test) and easy-to-use Dart & Flutter image transformer package: ui, widgets, [image](https://pub.dev/packages/image), ImageProvider, bytes, etc.
-Works in any direction as an extension.
-**You no longer have to worry about writing code to convert images in different formats.**
-Feel free to use it in your awesome project.
+### AI-agent-assisted use
 
-[![CodeFactor](https://codefactor.io/repository/github/syrokomskyi/flutter_image_converter/badge?style=for-the-badge)](https://codefactor.io/repository/github/syrokomskyi/flutter_image_converter)
+Copy the integration prompt or the concrete recipe into your coding agent:
 
-Share some ❤️ and star repo to support the [Flutter Image Converter](https://github.com/syrokomskyi/flutter_image_converter).
-
-_If you write an article about **FlutterImageConverter** or any of [these](https://pub.dev/packages?q=publisher%3Asyrokomskyi.com&sort=updated) packages, let me know and I'll post the URL of the article in the **README**_ 🤝
-
-## 🚀 Usage
-
-### ImageProvider to UI Image
-
-```dart
-await AssetImage('1.jpg').uiImage
+```text
+Add the Flutter package `flutter_image_converter` to this project. Use `package:flutter_image_converter/flutter_image_converter.dart` and the package's extension methods instead of handwritten conversion glue. Create a minimal working example and make any required `pubspec.yaml` or asset changes.
 ```
 
-### Package Image to Widget Image
-
-```dart
-Image(...).widgetImage
+```text
+Convert an existing image asset to a `ui.Image` with `flutter_image_converter` and display it in a Flutter app. Load the asset as an `AssetImage`, await `.uiImage`, render the result, and make any required asset declarations.
 ```
 
-### Any formatted raw bytes to Widget Image
+### Deterministic setup
 
-```dart
-bytes.widgetImage
+Install the package:
+
+```sh
+flutter pub add flutter_image_converter
 ```
 
-### ImageProvider to PNG raw bytes
+Import the Flutter widget types and the package:
 
 ```dart
-AssetImage('nature.webp').pngUint8List
+import 'package:flutter/widgets.dart';
+import 'package:flutter_image_converter/flutter_image_converter.dart';
 ```
 
-Supports the image providers:
-
-- `AssetImage`
-- `FileImage`
-- `MemoryImage`
-- `NetworkImage`
-- any providers from [pub.dev](https://pub.dev/packages?q=image+provider) inherited from `ImageProvider`
-
-Can detect [all formats](https://github.com/brendan-duncan/image/blob/main/doc/formats.md) from the package [image](https://github.com/brendan-duncan/image).
-
-See folders `example` and `test` for more use cases.
-
-## 🔄 Available Converters
+Declare an image asset in `pubspec.yaml`, then convert it through extension methods:
 
 ```dart
-import 'dart:ui' as ui;
-import 'package:flutter/widgets.dart' as widget;
+final provider = AssetImage('assets/example.webp');
+final uiImage = await provider.uiImage;
+final widgetImage = provider.widgetImageSync;
+```
+
+## Conversion map
+
+[![Conversion map for flutter_image_converter](https://raw.githubusercontent.com/syrokomskyi/flutter_image_converter/master/images/conversion-map.webp)](https://github.com/syrokomskyi/flutter_image_converter/blob/master/images/conversion-map.svg)
+
+The diagram is an orientation aid. The matrix below is the authoritative conversion reference. The editable SVG source is [images/conversion-map.svg](https://github.com/syrokomskyi/flutter_image_converter/blob/master/images/conversion-map.svg).
+
+| Source type | Target type | Asynchronous API | Synchronous API | Notes |
+| --- | --- | --- | --- | --- |
+| `image.Image` | `image.Image` | none | none | Identity; no conversion member. |
+| `image.Image` | `ui.Image` | `uiImage` | none | Flutter codec creation is asynchronous. |
+| `image.Image` | `widget.Image` | `widgetImage` | `widgetImageSync` | Sync variant routes through PNG bytes. |
+| `image.Image` | `ImageProvider` | `imageProvider` | `imageProviderSync` | Sync variant routes through PNG bytes. |
+| `image.Image` | `Uint8List` | `uint8List`, `pngUint8List`, `bmpUint8List` | `uint8ListSync`, `pngUint8ListSync`, `bmpUint8ListSync` | `uint8List` uses the inner `image.Image` storage format; PNG and BMP variants encode bytes. |
+| `ui.Image` | `image.Image` | `imageImage` | none | Decodes PNG bytes through the `image` package. |
+| `ui.Image` | `ui.Image` | none | none | Identity; no conversion member. |
+| `ui.Image` | `widget.Image` | `widgetImage` | none | Routes through PNG bytes. |
+| `ui.Image` | `ImageProvider` | `imageProvider` | none | Routes through PNG bytes. |
+| `ui.Image` | `Uint8List` | `uint8List`, `pngUint8List`, `bmpUint8List` | none | `uint8List` and `pngUint8List` are PNG-encoded bytes; BMP re-encodes. |
+| `widget.Image` | `image.Image` | `imageImage` | none | Reads the widget's image provider. |
+| `widget.Image` | `ui.Image` | `uiImage` | none | Reads the widget's image provider. |
+| `widget.Image` | `widget.Image` | none | none | Identity; no conversion member. |
+| `widget.Image` | `ImageProvider` | none | `imageProvider` | Synchronous because the widget already carries its provider. |
+| `widget.Image` | `Uint8List` | `uint8List`, `pngUint8List`, `bmpUint8List` | none | PNG is the default byte representation. |
+| `ImageProvider` | `image.Image` | `imageImage` | none | Resolves the provider and decodes PNG bytes. |
+| `ImageProvider` | `ui.Image` | `uiImage` | none | Resolves the provider through Flutter's image pipeline. |
+| `ImageProvider` | `widget.Image` | `widgetImage` | `widgetImageSync` | Both variants construct a widget around the provider. |
+| `ImageProvider` | `ImageProvider` | none | none | Identity; no conversion member. |
+| `ImageProvider` | `Uint8List` | `uint8List`, `pngUint8List`, `bmpUint8List` | none | PNG is the default byte representation. |
+| `Uint8List` | `image.Image` | `imageImage` | `imageImageSync` | Uses the decoder detected by the `image` package. |
+| `Uint8List` | `ui.Image` | `uiImage` | none | Uses Flutter's asynchronous image codec. |
+| `Uint8List` | `widget.Image` | `widgetImage` | `widgetImageSync` | Sync variant uses `MemoryImage`. |
+| `Uint8List` | `ImageProvider` | `imageProvider` | `imageProviderSync` | Produces `MemoryImage` with PNG bytes. |
+| `Uint8List` | `Uint8List` | `pngUint8List`, `bmpUint8List` | `pngUint8ListSync`, `bmpUint8ListSync` | Identity for existing bytes; PNG and BMP variants convert the encoded format when needed. |
+| `List<int>` | `image.Image` | `imageImage` | `imageImageSync` | Materializes `Uint8List` before decoding. |
+| `List<int>` | `ui.Image` | `uiImage` | none | Uses Flutter's asynchronous image codec after materializing bytes. |
+| `List<int>` | `widget.Image` | `widgetImage` | `widgetImageSync` | Sync variant materializes bytes and uses `MemoryImage`. |
+| `List<int>` | `ImageProvider` | `imageProvider` | `imageProviderSync` | Produces `MemoryImage` with PNG bytes. |
+| `List<int>` | `Uint8List` | `uint8List`, `pngUint8List`, `bmpUint8List` | `uint8ListSync`, `pngUint8ListSync`, `bmpUint8ListSync` | `uint8List` materializes raw bytes; PNG and BMP variants convert the encoded format when needed. |
+
+PNG byte-buffer helpers are also exposed: `pngByteData` on `ui.Image`, `widget.Image`, and `ImageProvider`; `pngByteBuffer` on `ui.Image`. They are asynchronous PNG representation accessors rather than independent image-type conversions.
+
+`Uint8List` implements `List<int>`, so byte-oriented results can be consumed through either type. The distinction matters on input: a plain `List<int>` is first materialized as `Uint8List`, while `Uint8List` input is used directly.
+
+## Usage
+
+The examples assume the imports:
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:flutter_image_converter/flutter_image_converter.dart';
 import 'package:image/image.dart' as image;
 ```
 
-|               | extension name  |     | image.Image | ui.Image | widget.Image | ImageProvider | Uint8List |
-| ------------- | --------------- | --- | :---------: | :------: | :----------: | :-----------: | --------- |
-| image.Image   | `imageImage`    |     |             |    ✅    |      ✅      |      ✅       | ✅        |
-| ui.Image      | `uiImage`       |     |     ✅      |          |      ✅      |      ✅       | ✅        |
-| widget.Image  | `widgetImage`   |     |     ✅      |    ✅    |              |      ✅       | ✅        |
-| ImageProvider | `imageProvider` |     |     ✅      |    ✅    |      ✅      |               | ✅        |
-| Uint8List     | `uint8List`     |     |     ✅      |    ✅    |      ✅      |      ✅       |           |
+### Asset image to `ui.Image`
 
-## 📸 Screenshots
+```dart
+final uiImage = await AssetImage('assets/example.webp').uiImage;
+```
 
-[<img src="https://raw.githubusercontent.com/syrokomskyi/flutter_image_converter/master/images/screenshots/1.webp" width="600"/>](https://raw.githubusercontent.com/syrokomskyi/flutter_image_converter/master/images/screenshots/1.webp)
-[<img src="https://raw.githubusercontent.com/syrokomskyi/flutter_image_converter/master/images/screenshots/2.webp" width="600"/>](https://raw.githubusercontent.com/syrokomskyi/flutter_image_converter/master/images/screenshots/2.webp)
-[<img src="https://raw.githubusercontent.com/syrokomskyi/flutter_image_converter/master/images/screenshots/3.webp" width="600"/>](https://raw.githubusercontent.com/syrokomskyi/flutter_image_converter/master/images/screenshots/3.webp)
+### Encoded bytes to a widget
 
-## 💛 Thanks
+```dart
+final widgetImage = bytes.widgetImageSync;
+```
 
-While working on projects, I meet people who make the project better with their outsider and professional view. I want to write down their names here..... and I'd be happy to add your name as well.
+### Package `image.Image` to PNG bytes
 
-⭐ [C Davis aka faithoflifedev](https://github.com/faithoflifedev): [Support web platform](https://github.com/syrokomskyi/flutter_image_converter/pull/1)
+```dart
+final pngBytes = await decodedImage.pngUint8List;
+```
 
-⭐ [eibaan](https://reddit.com/user/eibaan)
+### `ui.Image` to an image provider
 
-## ✨ What's New
+```dart
+final provider = await uiImage.imageProvider;
+```
 
-Look at [changelog](https://pub.dev/packages/flutter_image_converter/changelog).
+### Widget image to PNG byte data
 
-## 👋 Welcome
+```dart
+final byteData = await someImageWidget.pngByteData;
+```
 
-If you encounter any problems, feel free to [open an issue](https://github.com/syrokomskyi/flutter_image_converter/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/syrokomskyi/flutter_image_converter/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
+Use the conversion matrix for the complete API surface. Generated API documentation gives member-level signatures.
 
-Contributions are what make the open-source community such a great place to learn, create, take a new skills, and be inspired.
+## Platform notes and limitations
 
-If this is your first contribution, I'll leave you with some of the best links I've found: they will help you get started or/and become even more efficient.
+The package is Flutter-only because its API exposes `dart:ui` and Flutter widget types. It has no pure-Dart entrypoint.
 
-- [Guide to Making a First Contribution](https://github.com/firstcontributions/first-contributions). You will find the guide in your native language.
-- [How to Contribute to Open Source](https://opensource.guide/how-to-contribute). Longread for deep diving for first-timers and for veterans.
-- [Summer Guide from Google](https://youtu.be/qGTQ7dEZXZc).
-- [CodeTriangle](https://codetriage.com). Free community tools for contributing to Open Source projects.
+Encoded format detection is delegated to the `image` package and Flutter image codecs. The supported input formats therefore depend on those decoders. SVG and `IconData` are not supported conversion inputs.
 
-The package **FlutterImageConverter** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/syrokomskyi/flutter_image_converter). Feel free to report issues
-or create a pull-request there.
+Several directions are asynchronous because Flutter codec creation and image decoding are asynchronous. Synchronous variants exist only where the matrix lists them.
 
-General questions are best asked on
-[StackOverflow](https://stackoverflow.com/questions/tagged/flutter_image_converter).
+## Verification
 
-And here is a curated list of how you can help:
+CI runs on Flutter stable across Ubuntu, macOS, and Windows. The workflow checks formatting, runs static analysis, executes unit tests, and validates the package skill with `skills_lint`.
 
-- Documenting the undocumented. Whenever you come across a class, property, or method within our codebase that you're familiar with and notice it lacks documentation, kindly spare a couple of minutes to jot down some helpful notes for your fellow developers.
-- Refining the code. While I'm aware it's primarily my responsibility to refactor the code, I wholeheartedly welcome any contributions you're willing to make in this area. Your insights and improvements are appreciated!
-- Constructive code reviews. Should you discover a more efficient approach to achieve something, I'm all ears. Your suggestions for enhancement are invaluable.
-- Sharing your examples. If you've experimented with our use cases or have crafted some examples of your own, feel free to add them to the `example` directory. Your practical insights can enrich our resource pool.
-- Fix typos/grammar mistakes.
-- Report bugs and scenarios that are difficult to implement.
-- Implement new features by making a pull-request.
+See [Flutter CI](https://github.com/syrokomskyi/flutter_image_converter/actions/workflows/flutter-ci.yml) and the [test suite](https://github.com/syrokomskyi/flutter_image_converter/tree/master/test).
 
-## ✅ TODO (perhaps)
+## Contributing
 
-Once you start using the **FlutterImageConverter**, it will become easy to choose the functionality to contribute. But if you already get everything you need from this package but have some free time, let me write here what I have planned:
+Read [CONTRIBUTING.md](https://github.com/syrokomskyi/flutter_image_converter/blob/master/CONTRIBUTING.md) before opening a pull request. Use [GitHub issues](https://github.com/syrokomskyi/flutter_image_converter/issues) for bug reports and feature proposals.
 
-- Explane `Image`, `ImageProvider`, etc. [1](https://stackoverflow.com/a/56431615/963948)
-- DONE Check out the Web platform. THANKS [C Davis aka faithoflifedev](https://github.com/syrokomskyi/flutter_image_converter/pull/1).
-- Detect formats provided `instantiateImageCodec`.
-- SVG?
-- IconData?
-- Transform images to any formats?
+## Acknowledgements
 
-It's just a habit of mine: writing down ideas that come to mind while working on a project. I confess that I rarely return to these notes. But now, hopefully, even if you don't have an idea yet, the above notes will help you choose the suitable "feature" and become a contributor to the open-source community.
+- [C Davis (`faithoflifedev`)](https://github.com/faithoflifedev) - web platform support in [PR #1](https://github.com/syrokomskyi/flutter_image_converter/pull/1).
 
-Ready [for 🪙](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions")
+## License and attribution
 
-Created [with ❤️](https://syrokomskyi.com "Andrii Syrokomskyi")
+This package is distributed under the [MIT License](https://github.com/syrokomskyi/flutter_image_converter/blob/master/LICENSE).
+
+Originally created by Andrii Syrokomskyi.
+Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
 [![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+
+**Small tools. Serious engineering.**
+
+Read the source. Run the tests. Decide for yourself.
+
+[**warpgogol.**](https://warpgogol.com) · Open Engineering

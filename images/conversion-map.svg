@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">flutter_image_converter conversion map</title>
+  <desc id="desc">Orientation diagram showing six image representations routed through the package extension methods. The Markdown matrix in the README is authoritative.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#667085"/>
+    </marker>
+    <style>
+      .title { font: 700 28px Arial, sans-serif; fill: #101828; }
+      .subtitle { font: 400 14px Arial, sans-serif; fill: #475467; }
+      .lane { font: 600 12px Arial, sans-serif; fill: #667085; letter-spacing: 1.2px; }
+      .node-text { font: 600 15px Consolas, 'Courier New', monospace; fill: #101828; }
+      .hub-title { font: 700 17px Arial, sans-serif; fill: #ffffff; }
+      .hub-subtitle { font: 400 12px Arial, sans-serif; fill: #fdead7; }
+      .note { font: 400 13px Arial, sans-serif; fill: #475467; }
+      .small { font: 400 11px Arial, sans-serif; fill: #667085; }
+    </style>
+  </defs>
+
+  <rect width="960" height="540" fill="#f8f7f4"/>
+  <rect x="0" y="0" width="960" height="6" fill="#c2410c"/>
+  <rect x="48" y="42" width="14" height="14" fill="#c2410c"/>
+
+  <text x="74" y="55" class="title">flutter_image_converter</text>
+  <text x="74" y="79" class="subtitle">Conversion orientation. The Markdown matrix in the README is the authoritative API reference.</text>
+
+  <text x="70" y="121" class="lane">INPUT REPRESENTATION</text>
+  <text x="710" y="121" class="lane">OUTPUT REPRESENTATION</text>
+
+  <!-- Input nodes -->
+  <g id="inputs">
+    <rect x="60" y="140" width="190" height="44" rx="8" fill="#ffffff" stroke="#d0d5dd"/>
+    <text x="82" y="167" class="node-text">ImageProvider</text>
+
+    <rect x="60" y="196" width="190" height="44" rx="8" fill="#ffffff" stroke="#d0d5dd"/>
+    <text x="82" y="223" class="node-text">widget.Image</text>
+
+    <rect x="60" y="252" width="190" height="44" rx="8" fill="#ffffff" stroke="#d0d5dd"/>
+    <text x="82" y="279" class="node-text">ui.Image</text>
+
+    <rect x="60" y="308" width="190" height="44" rx="8" fill="#ffffff" stroke="#d0d5dd"/>
+    <text x="82" y="335" class="node-text">image.Image</text>
+
+    <rect x="60" y="364" width="190" height="44" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="82" y="391" class="node-text">Uint8List</text>
+
+    <rect x="60" y="420" width="190" height="44" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="82" y="447" class="node-text">List&lt;int&gt;</text>
+  </g>
+
+  <!-- Input connectors -->
+  <g stroke="#667085" stroke-width="1.5" fill="none" marker-end="url(#arrow)" opacity="0.82">
+    <path d="M 250 162 C 315 162, 330 224, 374 238"/>
+    <path d="M 250 218 C 310 218, 326 236, 374 248"/>
+    <path d="M 250 274 C 306 274, 326 265, 374 260"/>
+    <path d="M 250 330 C 306 330, 326 303, 374 282"/>
+    <path d="M 250 386 C 310 386, 326 323, 374 292"/>
+    <path d="M 250 442 C 318 442, 328 338, 374 304"/>
+  </g>
+
+  <!-- Central API hub -->
+  <rect x="374" y="218" width="212" height="106" rx="14" fill="#1d2939"/>
+  <rect x="374" y="218" width="8" height="106" rx="4" fill="#c2410c"/>
+  <text x="404" y="253" class="hub-title">extension methods</text>
+  <text x="404" y="276" class="hub-subtitle">async getters and documented</text>
+  <text x="404" y="293" class="hub-subtitle">synchronous variants</text>
+  <text x="404" y="313" class="hub-subtitle">PNG is the common byte route</text>
+
+  <!-- Output connectors -->
+  <g stroke="#667085" stroke-width="1.5" fill="none" marker-end="url(#arrow)" opacity="0.82">
+    <path d="M 586 238 C 630 224, 645 162, 710 162"/>
+    <path d="M 586 248 C 634 236, 650 218, 710 218"/>
+    <path d="M 586 260 C 634 265, 654 274, 710 274"/>
+    <path d="M 586 282 C 634 303, 654 330, 710 330"/>
+    <path d="M 586 292 C 634 323, 650 386, 710 386"/>
+    <path d="M 586 304 C 632 338, 642 442, 710 442"/>
+  </g>
+
+  <!-- Output nodes -->
+  <g id="outputs">
+    <rect x="710" y="140" width="190" height="44" rx="8" fill="#ffffff" stroke="#d0d5dd"/>
+    <text x="732" y="167" class="node-text">ImageProvider</text>
+
+    <rect x="710" y="196" width="190" height="44" rx="8" fill="#ffffff" stroke="#d0d5dd"/>
+    <text x="732" y="223" class="node-text">widget.Image</text>
+
+    <rect x="710" y="252" width="190" height="44" rx="8" fill="#ffffff" stroke="#d0d5dd"/>
+    <text x="732" y="279" class="node-text">ui.Image</text>
+
+    <rect x="710" y="308" width="190" height="44" rx="8" fill="#ffffff" stroke="#d0d5dd"/>
+    <text x="732" y="335" class="node-text">image.Image</text>
+
+    <rect x="710" y="364" width="190" height="44" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="732" y="391" class="node-text">Uint8List</text>
+
+    <rect x="710" y="420" width="190" height="44" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="732" y="447" class="node-text">PNG / BMP bytes</text>
+  </g>
+
+  <text x="60" y="502" class="note">Byte types are highlighted. The matrix defines exact directions and synchronous variants.</text>
+  <text x="912" y="502" text-anchor="end" class="small">warpgogol. open engineering</text>
+</svg>
