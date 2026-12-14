@@ -99,5 +99,7 @@
   </g>
 
   <text x="60" y="502" class="note">Byte types are highlighted. Full member reference: docs/conversions.md.</text>
-  <text x="912" y="502" text-anchor="end" class="small">warpgogol® · open engineering</text>
+  <text x="753" y="502" class="small">warpgogol®</text>
+  <rect x="816" y="495" width="7" height="7" fill="#f36000"/>
+  <text x="827" y="502" class="small">open engineering</text>
 </svg>
