@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
   <title id="title">flutter_image_converter conversion map</title>
-  <desc id="desc">Orientation diagram showing six image representations routed through the package extension methods. The Markdown matrix in the README is authoritative.</desc>
+  <desc id="desc">Orientation diagram showing six image representations routed through the package extension methods. The compact matrix in the README is direction-level; docs/conversions.md is the member-level reference.</desc>
 
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -19,11 +19,11 @@
   </defs>
 
   <rect width="960" height="540" fill="#f8f7f4"/>
-  <rect x="0" y="0" width="960" height="6" fill="#c2410c"/>
-  <rect x="48" y="42" width="14" height="14" fill="#c2410c"/>
+  <rect x="0" y="0" width="960" height="6" fill="#f36000"/>
+  <rect x="48" y="42" width="14" height="14" fill="#f36000"/>
 
   <text x="74" y="55" class="title">flutter_image_converter</text>
-  <text x="74" y="79" class="subtitle">Conversion orientation. The Markdown matrix in the README is the authoritative API reference.</text>
+  <text x="74" y="79" class="subtitle">Conversion orientation. Member-level reference: docs/conversions.md.</text>
 
   <text x="70" y="121" class="lane">INPUT REPRESENTATION</text>
   <text x="710" y="121" class="lane">OUTPUT REPRESENTATION</text>
@@ -42,10 +42,10 @@
     <rect x="60" y="308" width="190" height="44" rx="8" fill="#ffffff" stroke="#d0d5dd"/>
     <text x="82" y="335" class="node-text">image.Image</text>
 
-    <rect x="60" y="364" width="190" height="44" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <rect x="60" y="364" width="190" height="44" rx="8" fill="#fff7ed" stroke="#f36000" stroke-width="1.5"/>
     <text x="82" y="391" class="node-text">Uint8List</text>
 
-    <rect x="60" y="420" width="190" height="44" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <rect x="60" y="420" width="190" height="44" rx="8" fill="#fff7ed" stroke="#f36000" stroke-width="1.5"/>
     <text x="82" y="447" class="node-text">List&lt;int&gt;</text>
   </g>
 
@@ -61,7 +61,7 @@
 
   <!-- Central API hub -->
   <rect x="374" y="218" width="212" height="106" rx="14" fill="#1d2939"/>
-  <rect x="374" y="218" width="8" height="106" rx="4" fill="#c2410c"/>
+  <rect x="374" y="218" width="8" height="106" rx="4" fill="#f36000"/>
   <text x="404" y="253" class="hub-title">extension methods</text>
   <text x="404" y="276" class="hub-subtitle">async getters and documented</text>
   <text x="404" y="293" class="hub-subtitle">synchronous variants</text>
@@ -91,13 +91,13 @@
     <rect x="710" y="308" width="190" height="44" rx="8" fill="#ffffff" stroke="#d0d5dd"/>
     <text x="732" y="335" class="node-text">image.Image</text>
 
-    <rect x="710" y="364" width="190" height="44" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <rect x="710" y="364" width="190" height="44" rx="8" fill="#fff7ed" stroke="#f36000" stroke-width="1.5"/>
     <text x="732" y="391" class="node-text">Uint8List</text>
 
-    <rect x="710" y="420" width="190" height="44" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <rect x="710" y="420" width="190" height="44" rx="8" fill="#fff7ed" stroke="#f36000" stroke-width="1.5"/>
     <text x="732" y="447" class="node-text">PNG / BMP bytes</text>
   </g>
 
-  <text x="60" y="502" class="note">Byte types are highlighted. The matrix defines exact directions and synchronous variants.</text>
-  <text x="912" y="502" text-anchor="end" class="small">warpgogol. open engineering</text>
+  <text x="60" y="502" class="note">Byte types are highlighted. Full member reference: docs/conversions.md.</text>
+  <text x="912" y="502" text-anchor="end" class="small">warpgogol® · open engineering</text>
 </svg>

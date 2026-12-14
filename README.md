@@ -1,7 +1,19 @@
-[warpgogol®](https://warpgogol.com) · open engineering
+![](https://raw.githubusercontent.com/syrokomskyi/flutter_image_converter/master/images/warpgogol-mark.png) [warpgogol®](https://warpgogol.com) · open engineering
+
+One image. Multiple representations.
 
 Convert images between `image.Image`, `ui.Image`, `widget.Image`, `ImageProvider`, and `Uint8List` with extension methods.
 Requires Flutter; it is not a pure Dart package.
+
+API fingerprint:
+
+```dart
+final provider = AssetImage('assets/example.webp');
+
+final uiImage = await provider.uiImage;
+final pngBytes = await provider.pngUint8List;
+final widgetImage = provider.widgetImageSync;
+```
 
 [![Pub version](https://img.shields.io/pub/v/flutter_image_converter.svg)](https://pub.dev/packages/flutter_image_converter)
 [![CI](https://github.com/syrokomskyi/flutter_image_converter/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/syrokomskyi/flutter_image_converter/actions/workflows/flutter-ci.yml)
@@ -11,18 +23,6 @@ Requires Flutter; it is not a pure Dart package.
 
 ## Quick start
 
-### AI-agent-assisted use
-
-Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
-
-**Integrate the package into your project:**
-
-> Add the Flutter package `flutter_image_converter` to this project. Use `package:flutter_image_converter/flutter_image_converter.dart` and the package's extension methods instead of handwritten conversion glue. Create a minimal working example and make any required `pubspec.yaml` or asset changes.
-
-**Convert an image asset and display it in a Flutter app:**
-
-> Convert an existing image asset to a `ui.Image` with `flutter_image_converter` and display it in a Flutter app. Load the asset as an `AssetImage`, await `.uiImage`, render the result, and make any required asset declarations.
-
 ### Deterministic setup
 
 Install the package:
@@ -31,63 +31,83 @@ Install the package:
 flutter pub add flutter_image_converter
 ```
 
-Import the Flutter widget types and the package:
+Import byte decoding, the Flutter widget types, and the package:
 
 ```dart
+import 'dart:convert';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_image_converter/flutter_image_converter.dart';
 ```
 
-Declare an image asset in `pubspec.yaml`, then convert it through extension methods:
+Inside an asynchronous function, decode the embedded one-pixel PNG and convert it through the extension API:
+
+```dart
+final pngBytes = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ'
+  'AAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+);
+final uiImage = await pngBytes.uiImage;
+```
+
+The embedded PNG makes this smoke test reproducible without adding asset files. For a real asset, declare it in `pubspec.yaml`:
+
+```yaml
+flutter:
+  assets:
+    - assets/example.webp
+```
+
+Then convert the asset through the same extension API:
 
 ```dart
 final provider = AssetImage('assets/example.webp');
-final uiImage = await provider.uiImage;
-final widgetImage = provider.widgetImageSync;
+final assetUiImage = await provider.uiImage;
 ```
+
+A runnable application using bundled WebP assets is available in [example/](https://github.com/syrokomskyi/flutter_image_converter/tree/master/example). Its README gives the exact run commands.
+
+## For coding agents
+
+Copy a task into your coding agent.
+
+**Integrate the package:**
+
+```text
+Add `flutter_image_converter` to this Flutter project.
+
+Inspect the installed package version and public API. Replace equivalent handwritten image conversions where appropriate while preserving existing behavior. Handle conversion failures and image resource ownership. Add a minimal working example and relevant tests.
+
+Run static analysis and tests. Report the package version, changed files, and verification results.
+```
+
+**Convert and display an asset:**
+
+```text
+Convert an existing image asset to a `ui.Image` with `flutter_image_converter` and display it in a Flutter app.
+
+Load the asset as an `AssetImage`, await `.uiImage`, render the result, and declare the asset in `pubspec.yaml`. Handle loading failures and image resource ownership. Add or update a minimal runnable example, then run static analysis and tests. Report the changed files and verification results.
+```
+
+The package ships [agent instructions](https://github.com/syrokomskyi/flutter_image_converter/blob/master/skills/flutter-image-converter-image-conversion/SKILL.md) with an API selection guide, byte contracts, and verification commands.
 
 ## Conversion map
 
 [![Conversion map for flutter_image_converter](https://raw.githubusercontent.com/syrokomskyi/flutter_image_converter/master/images/conversion-map.webp)](https://github.com/syrokomskyi/flutter_image_converter/blob/master/images/conversion-map.svg)
 
-The diagram is an orientation aid. The matrix below is the authoritative conversion reference. The editable SVG source is [images/conversion-map.svg](https://github.com/syrokomskyi/flutter_image_converter/blob/master/images/conversion-map.svg).
+The diagram is an orientation aid. The compact matrix is the direction-level reference; the [full conversion reference](https://github.com/syrokomskyi/flutter_image_converter/blob/master/docs/conversions.md) is the member-level authority. The editable SVG source is [images/conversion-map.svg](https://github.com/syrokomskyi/flutter_image_converter/blob/master/images/conversion-map.svg).
 
-| Source type | Target type | Asynchronous API | Synchronous API | Notes |
-| --- | --- | --- | --- | --- |
-| `image.Image` | `image.Image` | none | none | Identity; no conversion member. |
-| `image.Image` | `ui.Image` | `uiImage` | none | Flutter codec creation is asynchronous. |
-| `image.Image` | `widget.Image` | `widgetImage` | `widgetImageSync` | Sync variant routes through PNG bytes. |
-| `image.Image` | `ImageProvider` | `imageProvider` | `imageProviderSync` | Sync variant routes through PNG bytes. |
-| `image.Image` | `Uint8List` | `uint8List`, `pngUint8List`, `bmpUint8List` | `uint8ListSync`, `pngUint8ListSync`, `bmpUint8ListSync` | `uint8List` uses the inner `image.Image` storage format; PNG and BMP variants encode bytes. |
-| `ui.Image` | `image.Image` | `imageImage` | none | Decodes PNG bytes through the `image` package. |
-| `ui.Image` | `ui.Image` | none | none | Identity; no conversion member. |
-| `ui.Image` | `widget.Image` | `widgetImage` | none | Routes through PNG bytes. |
-| `ui.Image` | `ImageProvider` | `imageProvider` | none | Routes through PNG bytes. |
-| `ui.Image` | `Uint8List` | `uint8List`, `pngUint8List`, `bmpUint8List` | none | `uint8List` and `pngUint8List` are PNG-encoded bytes; BMP re-encodes. |
-| `widget.Image` | `image.Image` | `imageImage` | none | Reads the widget's image provider. |
-| `widget.Image` | `ui.Image` | `uiImage` | none | Reads the widget's image provider. |
-| `widget.Image` | `widget.Image` | none | none | Identity; no conversion member. |
-| `widget.Image` | `ImageProvider` | none | `imageProvider` | Synchronous because the widget already carries its provider. |
-| `widget.Image` | `Uint8List` | `uint8List`, `pngUint8List`, `bmpUint8List` | none | PNG is the default byte representation. |
-| `ImageProvider` | `image.Image` | `imageImage` | none | Resolves the provider and decodes PNG bytes. |
-| `ImageProvider` | `ui.Image` | `uiImage` | none | Resolves the provider through Flutter's image pipeline. |
-| `ImageProvider` | `widget.Image` | `widgetImage` | `widgetImageSync` | Both variants construct a widget around the provider. |
-| `ImageProvider` | `ImageProvider` | none | none | Identity; no conversion member. |
-| `ImageProvider` | `Uint8List` | `uint8List`, `pngUint8List`, `bmpUint8List` | none | PNG is the default byte representation. |
-| `Uint8List` | `image.Image` | `imageImage` | `imageImageSync` | Uses the decoder detected by the `image` package. |
-| `Uint8List` | `ui.Image` | `uiImage` | none | Uses Flutter's asynchronous image codec. |
-| `Uint8List` | `widget.Image` | `widgetImage` | `widgetImageSync` | Sync variant uses `MemoryImage`. |
-| `Uint8List` | `ImageProvider` | `imageProvider` | `imageProviderSync` | Produces `MemoryImage` with PNG bytes. |
-| `Uint8List` | `Uint8List` | `pngUint8List`, `bmpUint8List` | `pngUint8ListSync`, `bmpUint8ListSync` | Identity for existing bytes; PNG and BMP variants convert the encoded format when needed. |
-| `List<int>` | `image.Image` | `imageImage` | `imageImageSync` | Materializes `Uint8List` before decoding. |
-| `List<int>` | `ui.Image` | `uiImage` | none | Uses Flutter's asynchronous image codec after materializing bytes. |
-| `List<int>` | `widget.Image` | `widgetImage` | `widgetImageSync` | Sync variant materializes bytes and uses `MemoryImage`. |
-| `List<int>` | `ImageProvider` | `imageProvider` | `imageProviderSync` | Produces `MemoryImage` with PNG bytes. |
-| `List<int>` | `Uint8List` | `uint8List`, `pngUint8List`, `bmpUint8List` | `uint8ListSync`, `pngUint8ListSync`, `bmpUint8ListSync` | `uint8List` materializes raw bytes; PNG and BMP variants convert the encoded format when needed. |
+| From / To | `image.Image` | `ui.Image` | `widget.Image` | `ImageProvider` | encoded bytes |
+| --- | --- | --- | --- | --- | --- |
+| `image.Image` | — | A | A/S | A/S | A/S |
+| `ui.Image` | A | — | A | A | A |
+| `widget.Image` | A | A | — | S | A |
+| `ImageProvider` | A | A | A/S | — | A |
+| `Uint8List` | A/S | A | A/S | A/S | A/S |
+| `List<int>` | A/S | A | A/S | A/S | A/S |
 
-PNG byte-buffer helpers are also exposed: `pngByteData` on `ui.Image`, `widget.Image`, and `ImageProvider`; `pngByteBuffer` on `ui.Image`. They are asynchronous PNG representation accessors rather than independent image-type conversions.
+`A` means an asynchronous conversion member exists; `S` means a synchronous conversion member exists; `—` means identity or no conversion member. In the `widget.Image` row, `imageProvider` is synchronous because the widget already carries its provider.
 
-`Uint8List` implements `List<int>`, so byte-oriented results can be consumed through either type. The distinction matters on input: a plain `List<int>` is first materialized as `Uint8List`, while `Uint8List` input is used directly.
+`Encoded bytes` means PNG or BMP file bytes produced by `pngUint8List` or `bmpUint8List`; it does not mean raw pixel buffers. Byte-input rows assume encoded image bytes.
 
 ## Usage
 
@@ -129,21 +149,30 @@ final provider = await uiImage.imageProvider;
 final byteData = await someImageWidget.pngByteData;
 ```
 
-Use the conversion matrix for the complete API surface. Generated API documentation gives member-level signatures.
+Use the [full conversion reference](https://github.com/syrokomskyi/flutter_image_converter/blob/master/docs/conversions.md) for the complete API surface and byte contracts. Generated API documentation gives member-level signatures.
 
-## Platform notes and limitations
+## Contracts and limitations
 
 The package is Flutter-only because its API exposes `dart:ui` and Flutter widget types. It has no pure-Dart entrypoint.
 
 Encoded format detection is delegated to the `image` package and Flutter image codecs. The supported input formats therefore depend on those decoders. SVG and `IconData` are not supported conversion inputs.
 
-Several directions are asynchronous because Flutter codec creation and image decoding are asynchronous. Synchronous variants exist only where the matrix lists them.
+Important contracts:
+
+- Byte-input conversions expect encoded image bytes. `image.Image.uint8List` and `image.Image.uint8ListSync` expose the `image` package's internal storage format, not PNG or BMP file bytes.
+- `Uint8List` implements `List<int>`, but extension resolution is static. A `Uint8List` referenced through a `List<int>` variable uses the `List<int>` extension route.
+- Encoded input bytes are normalized to PNG when required before Flutter codec decoding. Non-PNG input can therefore cost an additional decode and encode round trip.
+- Asynchronous conversion does not imply background-isolate execution. Encoding or decoding large images can block the UI isolate and increase memory consumption.
+- Decoder detection, decoding, and encoding failures can throw. For `ImageProvider` input, the current API provides no timeout or cancellation control; use application-level error handling and timeouts for remote or user-controlled sources.
+- A `ui.Image` is a native-backed resource. Dispose images you own when they are no longer needed; do not dispose an image still used by a widget, painter, or cache.
 
 ## Verification
 
-CI runs on Flutter stable across Ubuntu, macOS, and Windows. The workflow checks formatting, runs static analysis, executes unit tests, and validates the package skill with `skills_lint`.
+CI on the master branch runs on Flutter stable across Ubuntu, macOS, and Windows. On each host, the workflow checks formatting, runs static analysis, executes unit tests, and validates the package skill with `skills_lint`.
 
-See [Flutter CI](https://github.com/syrokomskyi/flutter_image_converter/actions/workflows/flutter-ci.yml) and the [test suite](https://github.com/syrokomskyi/flutter_image_converter/tree/master/test).
+The workflow does not run Android, iOS, or web runtime tests; does not measure coverage; and does not test the lower Dart SDK bound or a minimum Flutter version.
+
+See [Flutter CI](https://github.com/syrokomskyi/flutter_image_converter/actions/workflows/flutter-ci.yml) and the [test suite](https://github.com/syrokomskyi/flutter_image_converter/tree/master/test). The live workflow runs are the evidence source; this README intentionally does not copy run timestamps or durations that can become stale.
 
 ## Contributing
 
@@ -160,10 +189,10 @@ This package is distributed under the [MIT License](https://github.com/syrokomsk
 Originally created by Andrii Syrokomskyi.
 Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
-[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+Maintained using [fresher](https://github.com/syrokomskyi/fresher).
 
 **Small tools. Serious engineering.**
 
 Read the source. Run the tests. Decide for yourself.
 
-[warpgogol®](https://warpgogol.com) · open engineering
+![](https://raw.githubusercontent.com/syrokomskyi/flutter_image_converter/master/images/warpgogol-mark.png) [warpgogol®](https://warpgogol.com) · open engineering
