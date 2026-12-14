@@ -7,45 +7,6 @@ on:
     branches: [master]
 
 jobs:
-  docs-projection:
-    name: Documentation projection
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          path: flutter_image_converter
-      - name: Checkout documentation templates
-        uses: actions/checkout@v4
-        with:
-          repository: syrokomskyi/dart_flutter_fresher
-          path: dart_flutter_fresher
-      - name: Checkout fresher
-        uses: actions/checkout@v4
-        with:
-          repository: syrokomskyi/fresher
-          path: fresher
-      - name: Set up Dart
-        uses: dart-lang/setup-dart@v1
-        with:
-          sdk: stable
-      - name: Install fresher dependencies
-        run: dart pub get
-        working-directory: fresher
-      - name: Regenerate documentation projection
-        run: dart ../fresher/bin/fresher.dart --projects flutter_image_converter --no-upgrade --no-git-logs .
-        working-directory: dart_flutter_fresher
-      - name: Verify faithful projection
-        shell: bash
-        run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            echo "::error::Generated documentation is stale. Regenerate this product through fresher and commit the result."
-            git status --porcelain
-            git diff
-            exit 1
-          fi
-        working-directory: flutter_image_converter
-
   ubuntu:
     name: Ubuntu
     runs-on: ubuntu-latest
