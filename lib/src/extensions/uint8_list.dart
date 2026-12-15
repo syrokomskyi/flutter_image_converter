@@ -8,12 +8,12 @@ extension ImageConverterOnUint8ListExt on Uint8List {
   image.Image get imageImageSync {
     final decoder = image.findDecoderForData(this);
     if (decoder == null) {
-      throw Exception('Decoder for image not found.');
+      throw FormatException('No decoder found for the image bytes.', this);
     }
 
     final decoded = decoder.decode(this);
     if (decoded == null) {
-      throw Exception("Can't decoded an image from $length bytes.");
+      throw FormatException('Cannot decode an image from $length bytes.', this);
     }
 
     return decoded;

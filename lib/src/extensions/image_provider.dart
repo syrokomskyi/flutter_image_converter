@@ -6,14 +6,36 @@ extension ImageConverterOnImageProviderExt on widget.ImageProvider {
 
   /// Constructs an [ui.Image] from [widget.ImageProvider].
   Future<ui.Image> get uiImage async {
-    final completer = Completer<dynamic>();
-    resolve(const widget.ImageConfiguration()).addListener(
-      widget.ImageStreamListener(
-        (widget.ImageInfo info, bool _) => completer.complete(info),
-      ),
-    );
+    final completer = Completer<ui.Image>();
+    final stream = resolve(const widget.ImageConfiguration());
+    late final widget.ImageStreamListener listener;
+    var detached = false;
 
-    return (await completer.future as widget.ImageInfo).image;
+    void detachListener() {
+      if (detached) {
+        return;
+      }
+      detached = true;
+      stream.removeListener(listener);
+    }
+
+    listener = widget.ImageStreamListener(
+      (widget.ImageInfo info, bool _) {
+        if (!completer.isCompleted) {
+          completer.complete(info.image);
+        }
+        detachListener();
+      },
+      onError: (Object error, StackTrace? stackTrace) {
+        if (!completer.isCompleted) {
+          completer.completeError(error, stackTrace);
+        }
+        detachListener();
+      },
+    );
+    stream.addListener(listener);
+
+    return completer.future;
   }
 
   Future<widget.Image> get widgetImage async => widget.Image(image: this);

@@ -7,6 +7,24 @@ import 'package:flutter_image_converter/flutter_image_converter.dart';
 import 'package:image/image.dart' as image;
 import 'package:test/test.dart';
 
+void expectSamePixels(image.Image actual, image.Image expected) {
+  expect(actual.width, expected.width, reason: 'width');
+  expect(actual.height, expected.height, reason: 'height');
+  expect(actual.numChannels, expected.numChannels, reason: 'channels');
+
+  final expectedIterator = expected.iterator..moveNext();
+  var index = 0;
+  for (final actualPixel in actual) {
+    expect(
+      actualPixel,
+      expectedIterator.current,
+      reason: 'pixel at index $index',
+    );
+    expectedIterator.moveNext();
+    index += 1;
+  }
+}
+
 void checkImage(
   image.Image image, {
   image.Image? other,

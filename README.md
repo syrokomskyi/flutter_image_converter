@@ -94,7 +94,7 @@ A runnable application using bundled WebP assets is available in [example/](http
 
 [![Conversion map for flutter_image_converter](https://raw.githubusercontent.com/syrokomskyi/flutter_image_converter/master/images/conversion-map.webp)](https://github.com/syrokomskyi/flutter_image_converter/blob/master/images/conversion-map.svg)
 
-The diagram is an orientation aid. The compact matrix is the direction-level reference; the [full conversion reference](https://github.com/syrokomskyi/flutter_image_converter/blob/master/docs/conversions.md) is the member-level authority. The editable SVG source is [images/conversion-map.svg](https://github.com/syrokomskyi/flutter_image_converter/blob/master/images/conversion-map.svg).
+The diagram is an orientation aid. The compact matrix is the direction-level reference; the [full conversion reference](https://github.com/syrokomskyi/flutter_image_converter/blob/master/doc/conversions.md) is the member-level authority. The editable SVG source is [images/conversion-map.svg](https://github.com/syrokomskyi/flutter_image_converter/blob/master/images/conversion-map.svg).
 
 | From / To | `image.Image` | `ui.Image` | `widget.Image` | `ImageProvider` | encoded bytes |
 | --- | --- | --- | --- | --- | --- |
@@ -149,7 +149,7 @@ final provider = await uiImage.imageProvider;
 final byteData = await someImageWidget.pngByteData;
 ```
 
-Use the [full conversion reference](https://github.com/syrokomskyi/flutter_image_converter/blob/master/docs/conversions.md) for the complete API surface and byte contracts. Generated API documentation gives member-level signatures.
+Use the [full conversion reference](https://github.com/syrokomskyi/flutter_image_converter/blob/master/doc/conversions.md) for the complete API surface and byte contracts. Generated API documentation gives member-level signatures.
 
 ## Contracts and limitations
 
@@ -163,7 +163,7 @@ Important contracts:
 - `Uint8List` implements `List<int>`, but extension resolution is static. A `Uint8List` referenced through a `List<int>` variable uses the `List<int>` extension route.
 - Encoded input bytes are normalized to PNG when required before Flutter codec decoding. Non-PNG input can therefore cost an additional decode and encode round trip.
 - Asynchronous conversion does not imply background-isolate execution. Encoding or decoding large images can block the UI isolate and increase memory consumption.
-- Decoder detection, decoding, and encoding failures can throw. For `ImageProvider` input, the current API provides no timeout or cancellation control; use application-level error handling and timeouts for remote or user-controlled sources.
+- Decoder detection, decoding, and encoding failures can throw. Undetectable or undecodable input bytes throw `FormatException`. `ImageProvider` failures complete the conversion future as an error, but the current API provides no timeout or cancellation control; use application-level error handling and timeouts for remote or user-controlled sources.
 - A `ui.Image` is a native-backed resource. Dispose images you own when they are no longer needed; do not dispose an image still used by a widget, painter, or cache.
 
 ## Verification

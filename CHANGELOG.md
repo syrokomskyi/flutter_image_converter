@@ -3,6 +3,14 @@
 All notable changes to the project `FlutterImageConverter` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Unreleased
+
+- Fixed `ImageProvider.uiImage` so decoding/provider failures complete as errors and image-stream listeners are detached after completion.
+- Reported undetectable or undecodable byte input with `FormatException` instead of generic exceptions.
+- Renamed the package documentation directory to the Pub-conventional `doc/` and refreshed conversion-map references.
+- Restored discovery of the `List<int>` and `Uint8List` test suites; added error-path, BMP/PNG format, listener-lifecycle, and pixel-equality coverage.
+- Pinned and upgraded the example's `material_ui` dependency, aligned its SDK metadata, and added explicit loading/error states to asynchronous demo conversions.
+
 ## 0.4.1
 
 - Formatted `README TODO section`.

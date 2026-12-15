@@ -74,6 +74,6 @@ Asynchronous conversion does not imply background-isolate execution. Some asynch
 
 ## Errors and resource ownership
 
-Decoder detection, decoding, and encoding failures can throw. For `ImageProvider` input, resolution is delegated to Flutter's asynchronous image pipeline, and the current API provides no timeout or cancellation control. Use application-level error handling and timeouts for remote, user-controlled, or otherwise untrusted image sources.
+Decoder detection, decoding, and encoding failures can throw. Undetectable or undecodable input bytes throw `FormatException`. For `ImageProvider` input, resolution is delegated to Flutter's asynchronous image pipeline and provider/codec failures complete the conversion future as an error; the current API provides no timeout or cancellation control. Use application-level error handling and timeouts for remote, user-controlled, or otherwise untrusted image sources.
 
 A `ui.Image` is a native-backed resource. Dispose images you own when they are no longer needed. Do not dispose an image that is still used by a widget, painter, cache, or another owner. Ownership should be explicit in application code that stores, transfers, or caches converted images.

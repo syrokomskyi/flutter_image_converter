@@ -39,8 +39,10 @@ because its public API exposes `dart:ui` and Flutter widget types.
 - Remember that Dart extension resolution uses the receiver's static type. Use a
   statically typed `Uint8List` when the direct byte implementation is intended.
 - Handle decoder detection, decoding, and encoding failures at the application
-  boundary. For `ImageProvider` input, use application-level error handling and
-  timeouts because the current API provides no timeout or cancellation control.
+  boundary. Undetectable or undecodable input bytes throw `FormatException`.
+  For `ImageProvider` input, failures complete the conversion future as an
+  error; use application-level error handling and timeouts because the current
+  API provides no timeout or cancellation control.
 - Dispose `ui.Image` instances owned by the application when they are no longer
   needed; do not dispose an image still used by a widget, painter, cache, or
   another owner.
@@ -107,7 +109,7 @@ Widget buildAsset() => AssetImage('assets/example.webp').widgetImageSync;
 - `bmpUint8List` / `bmpUint8ListSync`: obtain or convert to BMP-encoded bytes.
 
 The README compact matrix is the direction-level overview. The
-[full conversion reference](https://github.com/syrokomskyi/flutter_image_converter/blob/master/docs/conversions.md)
+[full conversion reference](https://github.com/syrokomskyi/flutter_image_converter/blob/master/doc/conversions.md)
 is the member-level authority for which of these members exists on each source
 type. Do not infer a synchronous variant when the reference does not list one.
 

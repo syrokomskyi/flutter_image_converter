@@ -36,4 +36,9 @@ void main() async {
     final r = await source.uint8List;
     checkImage(r.imageImageSync, other: etalon);
   });
+
+  test('uiImage round trip preserves exact pixels', () async {
+    final r = await source.imageImage;
+    expectSamePixels(r, etalon);
+  });
 }

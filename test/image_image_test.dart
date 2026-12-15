@@ -36,4 +36,9 @@ void main() async {
     final r = source.pngUint8ListSync;
     checkImage(r.imageImageSync, other: etalon);
   });
+
+  test('pngUint8List preserves exact pixels', () {
+    final r = source.pngUint8ListSync.imageImageSync;
+    expectSamePixels(r, etalon);
+  });
 }

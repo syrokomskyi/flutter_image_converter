@@ -1,6 +1,6 @@
 # Example
 
-This example demonstrates `flutter_image_converter` in a small Flutter application: bundled WebP assets are loaded as image providers, converted through the package extension methods, and rendered in a scrolling demo.
+This example demonstrates `flutter_image_converter` in a small Flutter application: bundled WebP assets are loaded as image providers, converted through the package extension methods, and rendered in a scrolling demo. Asynchronous conversion rows show explicit loading and error states.
 
 ## Prerequisites
 
