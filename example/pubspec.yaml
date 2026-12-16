@@ -8,7 +8,7 @@ publish_to: none
 # You can calculate the number version code by this formula:
 #   code = m[A]jor * 100 * 100 + m[I]nor * 100 + [P]atch
 # Otherwise: +AAIIPP
-version: 0.1.0
+version: 1.0.0
 
 environment:
   sdk: ">=3.13.0 <4.0.0"
