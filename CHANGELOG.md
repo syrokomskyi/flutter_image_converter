@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+## 1.0.1
+
+### Changed
+
+- Updated development dependency constraints: `test` `^1.34.0`.
+
 ## 1.0.0
 
 ### Changed
