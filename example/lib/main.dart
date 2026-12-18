@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_image_converter/flutter_image_converter.dart';
 
@@ -27,6 +29,8 @@ class App extends StatelessWidget {
     ...demoPackageImage,
     ...demoFileImage,
     ...demoBytesImage,
+    ...demoRawRgbaImage,
+    ...demoIconImage,
   ].map((w) => Padding(padding: const EdgeInsets.all(12), child: w)).toList();
 
   List<Widget> get demoImageProvider => [
@@ -46,13 +50,23 @@ class App extends StatelessWidget {
   ];
 
   List<Widget> get demoBytesImage => [
-    const Text('From raw bytes, any format'),
+    const Text('From encoded bytes, any supported format'),
     conversionFuture(encodedBytesImage(4)),
   ];
 
   List<Widget> get demoUiImage => [
     const Text('From ui.Image'),
     conversionFuture(uiImageWidget(5)),
+  ];
+
+  List<Widget> get demoRawRgbaImage => [
+    const Text('From explicit raw RGBA pixels'),
+    conversionFuture(rawRgbaDemoImage()),
+  ];
+
+  List<Widget> get demoIconImage => [
+    const Text('From IconData'),
+    conversionFuture(iconDemoImage()),
   ];
 
   Widget conversionFuture(Future<Image> future) => FutureBuilder<Image>(
@@ -82,6 +96,27 @@ class App extends StatelessWidget {
 
   Future<Image> uiImageWidget(int n) async =>
       (await source(n).uiImage).widgetImage;
+
+  Future<Image> rawRgbaDemoImage() async {
+    const size = 24;
+    final pixels = Uint8List(size * size * 4);
+    for (var y = 0; y < size; ++y) {
+      for (var x = 0; x < size; ++x) {
+        final offset = (y * size + x) * 4;
+        pixels[offset] = x * 255 ~/ (size - 1);
+        pixels[offset + 1] = y * 255 ~/ (size - 1);
+        pixels[offset + 2] = 180;
+        pixels[offset + 3] = 255;
+      }
+    }
+
+    return RawRgbaImage(width: size, height: size, bytes: pixels).widgetImage;
+  }
+
+  Future<Image> iconDemoImage() async => (await Icons.add.uiImage(
+    size: 48,
+    color: const Color(0xFFF36000),
+  )).widgetImage;
 
   ImageProvider source(int n) => AssetImage('assets/$n.webp');
 }

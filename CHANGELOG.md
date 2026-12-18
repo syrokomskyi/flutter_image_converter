@@ -4,6 +4,17 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+### Added
+
+- Added `RawRgbaImage`, an explicit validated 8-bit RGBA pixel representation with dimensions, exact byte-length checking, row-stride metadata, copy-on-read byte access, and conversions to and from `image.Image`, `ui.Image`, `widget.Image`, `ImageProvider`, PNG, and BMP representations.
+- Added `asRawRgbaImage(width: ..., height: ...)` for `Uint8List` and `List<int>` so raw pixel bytes no longer have to be confused with encoded image bytes.
+- Added `IconData` rasterization to `ui.Image`, `image.Image`, `RawRgbaImage`, and PNG bytes, with explicit size, color, text direction, font variation, shadow, font weight, and blend-mode parameters.
+
+### Docs
+
+- Expanded the conversion reference and examples with the raw-pixel contract, icon rasterization contract, static byte-dispatch warning, performance notes, and the deliberate SVG boundary.
+- Corrected the demo wording so encoded bytes are no longer described as raw bytes.
+
 ## 1.0.1
 
 ### Changed

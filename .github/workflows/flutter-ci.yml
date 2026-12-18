@@ -20,7 +20,8 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
       - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed .
+        shell: bash
+        run: git ls-files -z '*.dart' | xargs -0 dart format --output=none --set-exit-if-changed
       - name: Analyze code
         run: flutter analyze --fatal-infos --fatal-warnings
       - name: Run tests
@@ -47,7 +48,8 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
       - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed .
+        shell: bash
+        run: git ls-files -z '*.dart' | xargs -0 dart format --output=none --set-exit-if-changed
       - name: Analyze code
         run: flutter analyze --fatal-infos --fatal-warnings
       - name: Run tests
@@ -74,7 +76,8 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
       - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed .
+        shell: bash
+        run: git ls-files -z '*.dart' | xargs -0 dart format --output=none --set-exit-if-changed
       - name: Analyze code
         run: flutter analyze --fatal-infos --fatal-warnings
       - name: Run tests

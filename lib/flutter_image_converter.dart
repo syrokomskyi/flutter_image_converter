@@ -13,3 +13,5 @@ part 'src/extensions/list_int.dart';
 part 'src/extensions/ui_image.dart';
 part 'src/extensions/uint8_list.dart';
 part 'src/extensions/widget_image.dart';
+part 'src/icon_data.dart';
+part 'src/raw_rgba_image.dart';

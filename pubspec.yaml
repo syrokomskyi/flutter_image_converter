@@ -1,5 +1,5 @@
 name: flutter_image_converter
-description: Convert images between image.Image, ui.Image, widget.Image, ImageProvider, and Uint8List with extension methods.
+description: Convert images between image.Image, ui.Image, widget.Image, ImageProvider, IconData, explicit raw RGBA pixels, and encoded bytes.
 repository: https://github.com/syrokomskyi/flutter_image_converter
 topics:
   - converter
@@ -7,6 +7,8 @@ topics:
   - widget
   - format
   - bytes
+  - pixels
+  - icons
 
 # Compatible with https://semver.org
 # Format:
