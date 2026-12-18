@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+## 1.1.0
+
 ### Added
 
 - Added `RawRgbaImage`, an explicit validated 8-bit RGBA pixel representation with dimensions, exact byte-length checking, row-stride metadata, copy-on-read byte access, and conversions to and from `image.Image`, `ui.Image`, `widget.Image`, `ImageProvider`, PNG, and BMP representations.
